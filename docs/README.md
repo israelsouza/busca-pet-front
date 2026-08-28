@@ -12,3 +12,6 @@ A pasta atual serve como um norteador do fluxo que o sistema vai possuir. Não r
 
 - autenticação (cadastro, login, recuperação de senha)
 
+---
+
+- [ ] atualizar o diagrama de classes (registerLocal (nickname e outro) )
