@@ -15,6 +15,7 @@
     "commit": "prettier --check . && cz"
   },
   "dependencies": {
+    "@buscapet/shared": "workspace:*",
     "lucide-react": "0.562.0",
     "next": "16.2.6",
     "react": "19.2.1",
@@ -42,10 +43,5 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
-  },
-  "resolutions": {
-    "tmp": "0.2.6",
-    "lodash": "4.18.0",
-    "postcss": "8.5.10"
   }
 }

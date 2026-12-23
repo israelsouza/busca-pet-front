@@ -3,3 +3,4 @@ node_modules
 .vscode
 
 notes.md
+next-env.d.ts

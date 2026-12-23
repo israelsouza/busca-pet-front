@@ -1,0 +1,18 @@
+{
+  "name": "@buscapet/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Schemas (Zod), DTOs e tipos compartilhados entre api, web e mobile.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": { "zod": "3.25.62" },
+  "devDependencies": { "typescript": "5.9.3" }
+}

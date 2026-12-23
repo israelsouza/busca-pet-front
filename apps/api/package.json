@@ -1,6 +1,5 @@
 {
   "name": "backend-buscapet",
-  "packageManager": "pnpm@11.3.0",
   "version": "0.0.1",
   "description": "O Busca Pet é uma aplicação web desenvolvida para ajudar na localização de animais de estimação perdidos. A plataforma permite que usuários registrem informações sobre seus pets desaparecidos, incluindo fotos, descrições e locais onde foram vistos pela última vez. Outros usuários podem visualizar esses registros e ajudar na busca compartilhando informações ou reportando avistamentos.",
   "author": "Israel de Souza",
@@ -24,6 +23,7 @@
     "commit": "prettier --check . && cz"
   },
   "dependencies": {
+    "@buscapet/shared": "workspace:*",
     "@nestjs/common": "11.1.19",
     "@nestjs/core": "11.1.19",
     "@nestjs/platform-express": "11.1.19",
