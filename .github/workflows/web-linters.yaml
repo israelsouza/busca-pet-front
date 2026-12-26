@@ -15,6 +15,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         check: [eslint, prettier]
     steps:
