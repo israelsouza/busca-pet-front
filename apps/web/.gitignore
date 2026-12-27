@@ -1,0 +1,6 @@
+node_modules
+.next
+.vscode
+
+notes.md
+next-env.d.ts
