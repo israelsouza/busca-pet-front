@@ -12,12 +12,9 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  unit:
+    name: api unit tests
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        script: [test, 'test:e2e']
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -32,5 +29,46 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build:shared
-      - run: pnpm run ${{ matrix.script }}
+      - run: pnpm run test
+        working-directory: apps/api
+
+  e2e:
+    name: api e2e tests
+    runs-on: ubuntu-latest
+    # Banco descartável só para o CI: credenciais fixas, sem segredo real.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgrespassword
+          POSTGRES_DB: buscapet_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: 'postgresql://postgres:postgrespassword@localhost:5432/buscapet_test?schema=public'
+      DIRECT_DATABASE_URL: 'postgresql://postgres:postgrespassword@localhost:5432/buscapet_test?schema=public'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:shared
+      - name: Run Prisma migrations
+        run: pnpm exec prisma migrate deploy
+        working-directory: apps/api
+      - run: pnpm run test:e2e
         working-directory: apps/api
