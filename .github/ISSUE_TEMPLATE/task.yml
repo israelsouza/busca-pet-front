@@ -1,0 +1,39 @@
+name: ✅ Task
+description: A defined piece of work, split into tasks
+title: '[ BPET-<ISSUE_NUMBER> - [ TASK ] ] - '
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Web (apps/web)
+        - API (apps/api)
+        - Shared (packages/shared)
+        - Docs / CI / infra
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: |
+        - [ ] some task here
+        - [ ] some task here
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      placeholder: A short description to give context.
+    validations:
+      required: true
+  - type: textarea
+    id: attachment
+    attributes:
+      label: Attachment
+      placeholder: Prints or videos that are worth sharing.
+    validations:
+      required: false
