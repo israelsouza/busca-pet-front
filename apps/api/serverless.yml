@@ -1,0 +1,72 @@
+service: backend-buscapet
+frameworkVersion: '4'
+
+plugins:
+  - serverless-offline
+
+build:
+  esbuild:
+    bundle: true
+    minify: false
+    target: node24
+    platform: node
+    tsconfig: ./tsconfig.json
+    alias:
+      '@': './src'
+    external:
+      - '@node-rs/argon2'
+      - '@node-rs/argon2-linux-arm64-gnu'
+      - '@nestjs/websockets/socket-module'
+      - '@nestjs/microservices/microservices-module'
+      - '@nestjs/microservices'
+      - 'class-validator'
+      - 'class-transformer'
+      - '@nestjs/swagger'
+
+provider:
+  name: aws
+  runtime: nodejs24.x
+  region: ${opt:region, 'us-east-1'}
+  stage: ${opt:stage, 'dev'}
+  memorySize: 512 # mb ; min confortavel NestJS+Prisma ; cold start 3-5s
+  timeout: 30 # teto do API Gateway HTTP API v2 — não aumentar
+  logRetentionInDays: 7 # menor retenção = menos custo CloudWatch
+  architecture: arm64 # Graviton: -20% custo, +performance
+  environment:
+    STAGE: ${sls:stage}
+    LOG_LEVEL: ${param:logLevel}
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+    NODE_OPTIONS: '--enable-source-maps'
+
+# Valores não secretos, fixos por stage.
+params:
+  default:
+    logLevel: info
+  dev:
+    logLevel: debug
+
+custom:
+  serverless-offline:
+    noPrependStageInUrl: true
+
+functions:
+  api:
+    handler: src/lambda.handler
+    description: 'NestJS HTTP API Handler'
+    events:
+      - httpApi:
+          path: '/{proxy+}'
+          method: '*'
+
+package:
+  individually: false
+  patterns:
+    # No monorepo, apps/api/node_modules só tem symlinks para o store da raiz (node_modules/.pnpm).
+    # O caminho abaixo passa pelo symlink; o binding ARM64 do argon2 é copiado para o pacote
+    # real pelo scripts/prepare-arm64-bindings.js (prebuild).
+    - 'node_modules/@node-rs/argon2/**'
+    - '!.env*'
+    - '!src/**'
+    - '!test/**'
+    - '!coverage/**'
+    - '!.github/**'
