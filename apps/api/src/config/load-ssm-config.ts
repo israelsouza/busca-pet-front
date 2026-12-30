@@ -19,7 +19,7 @@ export const SSM_PARAMETER_ENV_NAMES: Readonly<Record<string, string>> = {
  * Variáveis sem as quais a API não deve subir.
  * Ao passar a usar um parâmetro novo no código (ex.: JWT_SECRET), acrescente-o aqui.
  */
-export const REQUIRED_ENV_VARS: readonly string[] = [];
+export const REQUIRED_ENV_VARS: readonly string[] = ['DATABASE_URL', 'DIRECT_DATABASE_URL'];
 
 /** Stages em que a origem do CORS precisa ser restrita (o `app/cors-origin` vira obrigatório). */
 export const STAGES_REQUIRING_CORS: readonly string[] = ['stg', 'prd'];

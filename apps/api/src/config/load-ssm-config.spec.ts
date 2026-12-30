@@ -48,6 +48,12 @@ describe('loadSsmConfig', () => {
     expect(process.env.CORS_ORIGIN).toBeDefined();
   });
 
+  it('falha listando os parâmetros obrigatórios ausentes', async () => {
+    const { client } = fakeClient([{ Parameters: [param('/buscapet/dev', 'database/url')] }]);
+
+    await expect(loadSsmConfig(client)).rejects.toThrow('DIRECT_DATABASE_URL (/buscapet/dev/database/direct-url)');
+  });
+
   it('exige app/cors-origin em prd', async () => {
     process.env.SSM_PREFIX = '/buscapet/prd';
     process.env.STAGE = 'prd';

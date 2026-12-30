@@ -81,9 +81,12 @@ functions:
 package:
   individually: false
   patterns:
+    - 'prisma/schema.prisma'
+    - 'prisma/*.so.node'
     # No monorepo, apps/api/node_modules só tem symlinks para o store da raiz (node_modules/.pnpm).
-    # O caminho abaixo passa pelo symlink; o binding ARM64 do argon2 é copiado para o pacote
+    # Os caminhos abaixo passam pelos symlinks; o binding ARM64 do argon2 é copiado para o pacote
     # real pelo scripts/prepare-arm64-bindings.js (prebuild).
+    - 'node_modules/@prisma/client/**'
     - 'node_modules/@node-rs/argon2/**'
     - '!.env*'
     - '!src/**'
