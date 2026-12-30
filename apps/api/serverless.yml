@@ -14,6 +14,7 @@ build:
     alias:
       '@': './src'
     external:
+      - '@aws-sdk/*' # já existe no runtime nodejs24.x da Lambda
       - '@node-rs/argon2'
       - '@node-rs/argon2-linux-arm64-gnu'
       - '@nestjs/websockets/socket-module'
@@ -32,11 +33,30 @@ provider:
   timeout: 30 # teto do API Gateway HTTP API v2 — não aumentar
   logRetentionInDays: 7 # menor retenção = menos custo CloudWatch
   architecture: arm64 # Graviton: -20% custo, +performance
+  # Segredos NÃO entram aqui: a Lambda lê /buscapet/<stage>/* do SSM no cold start
+  # (src/config/load-ssm-config.ts). A configuração da função guarda só o prefixo.
   environment:
     STAGE: ${sls:stage}
+    SSM_PREFIX: /buscapet/${sls:stage}
     LOG_LEVEL: ${param:logLevel}
     AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
     NODE_OPTIONS: '--enable-source-maps'
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - ssm:GetParametersByPath
+          Resource:
+            - arn:aws:ssm:${aws:region}:${aws:accountId}:parameter/buscapet/${sls:stage}
+            - arn:aws:ssm:${aws:region}:${aws:accountId}:parameter/buscapet/${sls:stage}/*
+        - Effect: Allow
+          Action:
+            - kms:Decrypt
+          Resource: '*'
+          Condition:
+            StringEquals:
+              kms:ViaService: ssm.${aws:region}.amazonaws.com
 
 # Valores não secretos, fixos por stage.
 params:
