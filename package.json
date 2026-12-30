@@ -3,10 +3,24 @@
   "private": true,
   "packageManager": "pnpm@11.3.0",
   "scripts": {
+    "dev": "pnpm build:shared && pnpm run \"/^dev:/\"",
+    "dev:shared": "pnpm --filter @buscapet/shared dev",
     "dev:web": "pnpm --filter buscapet-front dev",
-    "dev:api": "pnpm --filter backend-buscapet start:dev",
+    "dev:api": "PORT=3001 pnpm --filter backend-buscapet start:dev",
     "build": "pnpm -r build",
     "build:shared": "pnpm --filter @buscapet/shared build",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "commit": "pnpm -r --if-present prettier:check && cz"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "20.2.0",
+    "@commitlint/config-conventional": "20.2.0",
+    "commitizen": "4.3.0",
+    "cz-conventional-changelog": "3.3.0"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
   }
 }
