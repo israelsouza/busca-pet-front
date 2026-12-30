@@ -2,12 +2,15 @@ import { Context } from 'aws-lambda';
 import express, { Express } from 'express';
 import serverlessExpress from '@vendia/serverless-express';
 import { bootstrapLambda } from './app/bootstrap';
+import { loadSsmConfig } from './config/load-ssm-config';
 
 type AsyncHandler = (event: unknown, context: Context) => Promise<unknown>;
 let cachedHandler: AsyncHandler;
 
 export const handler = async (event: unknown, context: Context): Promise<unknown> => {
   if (!cachedHandler) {
+    // Cold start: busca os segredos no SSM antes de criar o app (uma vez por instância).
+    await loadSsmConfig();
     const expressApp: Express = express();
     const nestApp = await bootstrapLambda(expressApp);
     await nestApp.init();
