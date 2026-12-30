@@ -1,0 +1,35 @@
+name: 💡 Idea
+description: Suggest a feature, an improvement or anything worth discussing
+title: '[ <ISSUE_NUMBER> - [ IDEA ] ] - '
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Web (apps/web)
+        - API (apps/api)
+        - Shared (packages/shared)
+        - Docs / CI / infra
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: 🚀 Description
+      placeholder: |
+        What is the problem or opportunity?
+        What would you like to happen?
+        Did you consider any alternatives?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 📷🔗 References / attachments
+      placeholder: |
+        Prints, videos or links that help explain the idea.
+        - [some link]()
+    validations:
+      required: false

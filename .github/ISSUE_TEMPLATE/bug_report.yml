@@ -1,0 +1,68 @@
+name: 🐛 Bug report
+description: Report a problem or unexpected behavior
+title: '[ <ISSUE_NUMBER> - [ BUG ] ] - '
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where does the problem happen?
+      multiple: true
+      options:
+        - Web (apps/web)
+        - API (apps/api)
+        - Shared (packages/shared)
+        - Docs / CI / infra
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 🐛 Describe the bug
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: To reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What should have happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - local
+        - dev
+        - stg
+        - prd
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: 🖥️ Device / OS / browser
+      placeholder: e.g. Linux, Chrome 130 / iPhone 15, iOS 18, Safari
+    validations:
+      required: false
+  - type: textarea
+    id: evidences
+    attributes:
+      label: 📷 Evidences
+      description: Prints, videos, logs or links. Never paste secrets or tokens.
+      placeholder: Paste images, logs or links here.
+    validations:
+      required: false
