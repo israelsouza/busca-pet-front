@@ -13,6 +13,7 @@ Este guia reúne tudo o que é necessário para preparar o ambiente e rodar o pr
 - [nvm](https://github.com/nvm-sh/nvm) (ou outro gerenciador de versões do Node.js)
 - Node.js na versão do arquivo [`.nvmrc`](./.nvmrc)
 - pnpm na versão definida em `packageManager` no [`package.json`](./package.json) (instalado automaticamente via Corepack)
+- Docker, para a api: o Supabase local (PostgreSQL) roda em containers
 
 ## Como iniciar o projeto
 
@@ -50,7 +51,23 @@ Este guia reúne tudo o que é necessário para preparar o ambiente e rodar o pr
    pnpm build:shared
    ```
 
-6. Inicie o ambiente de desenvolvimento a partir da raiz:
+6. Prepare o banco local da api (Supabase via Docker) e o `.env` dela:
+
+   ```bash
+   cp apps/api/.env.example apps/api/.env
+   pnpm --filter backend-buscapet exec supabase start
+   pnpm --filter backend-buscapet exec supabase status
+   ```
+
+   Na saída do `supabase status`, use o **`DB URL`** (porta `54322`) em `DATABASE_URL` e `DIRECT_DATABASE_URL` no `apps/api/.env`. Não use a porta `54321`, que é a API REST do Supabase. Os demais campos estão descritos no próprio `.env.example`. Depois, aplique as migrações:
+
+   ```bash
+   pnpm --filter backend-buscapet exec prisma migrate dev
+   ```
+
+   O painel do Supabase fica em `http://127.0.0.1:54323`. O `.env` da api é só para o ambiente local: os ambientes remotos leem a configuração do AWS SSM (veja [`apps/api/docs/environment_vars.md`](./apps/api/docs/environment_vars.md)).
+
+7. Inicie o ambiente de desenvolvimento a partir da raiz:
 
    ```bash
    # web, api e shared juntos (recompila o shared a cada alteração)

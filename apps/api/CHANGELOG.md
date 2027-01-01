@@ -34,11 +34,21 @@ Modelo de uma nova versão (mova os itens de "Não lançado" para cá ao publica
 
 ## [Não lançado]
 
+### Adicionado
+
+- Deploy na AWS Lambda (arm64) com Serverless Framework v4, em três ambientes: `dev`, `stg` e `prd`.
+- Configuração lida do AWS SSM em runtime, no cold start da Lambda (`src/config/load-ssm-config.ts`), e CORS restrito por stage.
+- Prisma 5 e Supabase local (ainda sem models).
+- Script `migrate:remote` para aplicar migrações nos ambientes remotos com a URL lida do SSM.
+- Validação global com Zod 4.6.7 e nestjs-zod 5.6.0 (`ZodValidationPipe`).
+- Documentação de deploy, variáveis de ambiente, migrações e performance em `docs/`.
+
 ### Alterado
 
 - Código movido do repositório `busca-pet-back` para `apps/api` no monorepo, com o histórico preservado.
 - Dependências gerenciadas pelo workspace pnpm da raiz (lockfile único).
 - Commitizen e Commitlint movidos para a raiz do monorepo
+- Testes e2e no CI com um PostgreSQL temporário e as migrações aplicadas antes.
 
 ### Segurança
 
