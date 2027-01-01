@@ -13,6 +13,9 @@ build:
     tsconfig: ./tsconfig.json
     alias:
       '@': './src'
+      # O nestjs-zod 5 publica ESM (index.mjs, que usa import.meta.url) e CJS. O esbuild escolheria o ESM
+      # por causa dos `import` do código, mas o bundle é CommonJS, onde import.meta.url fica undefined.
+      'nestjs-zod': './node_modules/nestjs-zod/dist/index.cjs'
     external:
       - '@aws-sdk/*' # já existe no runtime nodejs24.x da Lambda
       - '@node-rs/argon2'
