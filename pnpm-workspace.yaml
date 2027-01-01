@@ -26,4 +26,4 @@ overrides:
   tmp: '0.2.7'
   postcss: '8.5.35'
   zod: '4.6.7'
-  undici: '6.28.0'
+  undici: '6.29.2'
