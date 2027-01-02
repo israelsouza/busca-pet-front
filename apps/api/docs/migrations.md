@@ -43,7 +43,7 @@ As migrações são aplicadas manualmente, a partir do PC, **antes** do deploy d
 O script (`scripts/migrate-remote.js`) lê `/buscapet/<stage>/database/direct-url` e roda `prisma migrate deploy` (ou `status`) com essa URL. O comando equivalente, sem o script:
 
 ```bash
-DIRECT_DATABASE_URL=$(aws ssm get-parameter --name /buscapet/<stage>/database/direct-url \
+DIRECT_DATABASE_URL=$(aws ssm get-parameter --profile buscapet --name /buscapet/<stage>/database/direct-url \
   --with-decryption --query Parameter.Value --output text) \
 DATABASE_URL=$DIRECT_DATABASE_URL \
 pnpm --filter backend-buscapet exec prisma migrate deploy

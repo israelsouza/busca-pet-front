@@ -67,7 +67,17 @@ aws ssm get-parameters-by-path --path /buscapet/<stage> --recursive --query 'Par
 
 **Systems Manager → Parameter Store → Create parameter**. Use o nome completo (`/buscapet/<stage>/<grupo>/<nome>`) e o tipo da tabela acima. Para `SecureString`, mantenha a chave KMS padrão (`alias/aws/ssm`), que é a única que a Lambda tem permissão de usar.
 
-Depois de alterar um valor, a Lambda só o lê no próximo cold start. Para aplicar na hora, refaça o deploy do ambiente.
+## Aplicar um parâmetro alterado
+
+Depois de alterar um valor, a Lambda só o lê no próximo cold start: as instâncias já quentes continuam com o valor antigo. Para aplicar na hora, force instâncias novas mudando a configuração da função:
+
+```bash
+aws lambda update-function-configuration --function-name backend-buscapet-<stage>-api \
+  --description "NestJS HTTP API Handler ($(date +%s))" --profile buscapet
+aws lambda wait function-updated --function-name backend-buscapet-<stage>-api --profile buscapet
+```
+
+Mudar a descrição não altera nada no comportamento da função, mas obriga a AWS a trocar as instâncias. Um novo `deploy:<stage>` não serve para isso: sem mudança no código nem na configuração, o Serverless pula o deploy ("No changes to deploy").
 
 ## Desenvolvimento local
 
