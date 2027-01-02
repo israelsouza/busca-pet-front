@@ -76,17 +76,23 @@ function prepareArgon2() {
 }
 
 function preparePrismaEngine() {
-  const engine = findInStore('@prisma+engines@', PRISMA_ENGINE) ?? findInStore('@prisma+client@', PRISMA_ENGINE);
-  if (!engine) {
+  const targetPath = path.join(API_DIR, 'prisma', PRISMA_ENGINE);
+
+  // Engine do client gerado para a versão instalada (node_modules/.prisma/client, ao lado do
+  // @prisma/client), e não a primeira encontrada no store, que pode ser de uma versão antiga.
+  const clientLink = path.join(API_DIR, 'node_modules/@prisma/client');
+  const engine = fs.existsSync(clientLink) ? path.join(fs.realpathSync(clientLink), '../../.prisma/client', PRISMA_ENGINE) : null;
+
+  if (!engine || !fs.existsSync(engine)) {
+    // Sem client gerado (ex.: schema ainda sem models): não empacota uma engine antiga por engano.
+    if (fs.existsSync(targetPath)) fs.rmSync(targetPath);
     console.warn(`[build] ${PRISMA_ENGINE} not found: run "pnpm prisma generate" first.`);
     return;
   }
 
-  const targetPath = path.join(API_DIR, 'prisma', PRISMA_ENGINE);
-  if (!fs.existsSync(targetPath)) {
-    fs.copyFileSync(engine, targetPath);
-    console.log(`[build] Prepared Prisma ARM64 engine in ${path.dirname(targetPath)}`);
-  }
+  // Sempre sobrescreve: a cópia em prisma/ precisa acompanhar a versão instalada do Prisma.
+  fs.copyFileSync(engine, targetPath);
+  console.log(`[build] Prepared Prisma ARM64 engine in ${path.dirname(targetPath)}`);
 }
 
 try {
