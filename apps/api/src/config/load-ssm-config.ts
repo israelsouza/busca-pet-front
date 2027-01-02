@@ -30,7 +30,10 @@ export const STAGES_REQUIRING_CORS: readonly string[] = ['stg', 'prd'];
  * então um parâmetro novo pode ser criado no SSM sem mudar o código.
  */
 export function toEnvName(relativePath: string): string {
-  return SSM_PARAMETER_ENV_NAMES[relativePath] ?? relativePath.replace(/[/-]/g, '_').toUpperCase();
+  // Object.hasOwn: evita pegar propriedades herdadas (ex.: 'constructor') como se fossem do mapa.
+  return Object.hasOwn(SSM_PARAMETER_ENV_NAMES, relativePath)
+    ? SSM_PARAMETER_ENV_NAMES[relativePath]
+    : relativePath.replace(/[/-]/g, '_').toUpperCase();
 }
 
 async function fetchParametersByPath(client: SSMClient, path: string): Promise<Parameter[]> {
