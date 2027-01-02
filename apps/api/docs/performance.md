@@ -13,5 +13,5 @@ Hoje o cold start da Lambda fica entre 3 e 5 s: Node 24 + NestJS + Prisma 5 em 5
 ## Como medir
 
 - No CloudWatch Logs, a linha `REPORT` do cold start traz o `Init Duration`.
-- Para forçar um cold start, refaça o deploy ou altere uma variável da função.
+- Para forçar um cold start, altere a configuração da função (ex.: a descrição), como em [variáveis de ambiente](environment_vars.md#aplicar-um-parâmetro-alterado). Um deploy sem mudanças é pulado pelo Serverless.
 - Compare sempre na mesma região e com o mesmo `memorySize`.
