@@ -78,4 +78,8 @@ describe('toEnvName', () => {
   it('converte caminhos fora do mapa', () => {
     expect(toEnvName('app/log-level')).toBe('APP_LOG_LEVEL');
   });
+
+  it('ignora propriedades herdadas do objeto do mapa', () => {
+    expect(toEnvName('constructor')).toBe('CONSTRUCTOR');
+  });
 });
