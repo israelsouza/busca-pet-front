@@ -1,9 +1,6 @@
 service: backend-buscapet
 frameworkVersion: '4'
 
-plugins:
-  - serverless-offline
-
 build:
   esbuild:
     bundle: true
@@ -67,10 +64,6 @@ params:
     logLevel: info
   dev:
     logLevel: debug
-
-custom:
-  serverless-offline:
-    noPrependStageInUrl: true
 
 functions:
   api:
